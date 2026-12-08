@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security and Privacy — WORLDGUARD AI</title>
+  <meta name="description" content="Data processed by WORLDGUARD AI, Jira scopes, external services, storage, privacy requests, and uninstall behavior.">
+  <link rel="icon" href="assets/worldguard-thumbnail.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap"><a class="brand" href="./"><img class="brand-mark" src="assets/worldguard-thumbnail.png" alt=""><span>WORLDGUARD <span style="color:#59a7ff">AI</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" aria-label="Documentation navigation"><ul class="nav-list"><li><a href="getting-started.html">Getting started</a></li><li><a href="features.html">Features</a></li><li><a href="user-guide.html">User guide</a></li><li><a href="rovo.html">Rovo</a></li><li><a aria-current="page" href="security.html">Security &amp; privacy</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="support.html">Support</a></li></ul></nav></div></header>
+  <main id="main" class="content">
+    <p class="breadcrumbs"><a href="./">Documentation</a> / Security and Privacy</p>
+    <header class="page-header"><div class="eyebrow">Data handling</div><h1>Security and Privacy</h1><p>This page summarizes the implementation. It is not a certification or guarantee. Read the published <a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/privacy/">Privacy Policy</a> and <a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/terms/">Terms</a>.</p></header>
+    <aside class="toc"><b>On this page</b><ul><li><a href="#data">Data processed</a></li><li><a href="#scopes">Jira scopes</a></li><li><a href="#external">External services</a></li><li><a href="#storage">Storage and retention</a></li><li><a href="#deletion">Deletion</a></li><li><a href="#uninstall">Uninstall</a></li></aside>
+    <h2 id="data">Data processed</h2>
+    <div class="grid two">
+      <div class="card"><h3>Jira work data</h3><p>The app can process project keys/names, issue keys/summaries, descriptions, labels, components, status, type, due/update dates, fix versions, links, assignee names, and selected issue history needed by a feature.</p></div>
+      <div class="card"><h3>Technology profiles</h3><p>Declared or inferred component names, ecosystems, versions, internet-facing status, imported dependency data, and calendar country settings can be stored or used in current requests.</p></div>
+      <div class="card"><h3>Decisions and activity</h3><p>The app stores proposals, approvals/rejections, mitigation decisions, account IDs used as references, audit actions, and optional analyst signals where applicable.</p></div>
+      <div class="card"><h3>Public intelligence</h3><p>The app stores normalized public vulnerability, incident, lifecycle, deprecation, platform-change, and holiday information returned by configured sources.</p></div>
+    </div>
+    <p>Interactive Jira reads run as the signed-in Jira user. Jira permissions determine project and issue visibility. The scheduled collector and automated triage use the Forge app identity for scheduled work and do not apply user-provided Jira changes.</p>
+    <h2 id="scopes">Jira permissions and scopes</h2>
+    <div class="table-wrap"><table><thead><tr><th>Scope</th><th>Use</th></tr></thead><tbody>
+      <tr><td><code>read:jira-work</code></td><td>Read projects and issues for exposure, delivery, reports, and project context.</td></tr>
+      <tr><td><code>read:audit-log:jira</code></td><td>Read Jira's audit log for the administrator-only review feature.</td></tr>
+      <tr><td><code>read:user:jira</code></td><td>Resolve user information used by audit and activity views.</td></tr>
+      <tr><td><code>write:jira-work</code></td><td>Create issues, labels, comments, or links only after a user approves an exact proposal.</td></tr>
+      <tr><td><code>storage:app</code></td><td>Store events, project profiles, proposals, audit entries, trends, and Security Memory.</td></tr>
+      <tr><td><code>read:object:jira</code>, <code>write:object:jira</code>, <code>delete:object:jira</code></td><td>Teamwork Graph connector read and document lifecycle operations.</td></tr>
+    </tbody></table></div>
+    <h2 id="external">External services and APIs</h2>
+    <p>Server-side public-intelligence requests are limited to hosts declared in the Forge manifest:</p>
+    <ul>
+      <li>CISA Known Exploited Vulnerabilities</li>
+      <li>GitHub Security Advisories and public GitHub status</li>
+      <li>FIRST EPSS, NVD, and Microsoft Security Response Center</li>
+      <li>Cloudflare, Atlassian, Zoom, npm, Twilio, and DigitalOcean public status pages</li>
+      <li>OSV.dev and the npm registry</li>
+      <li>endoflife.date and Atlassian's developer changelog</li>
+      <li>Nager.Date public holiday data</li>
+    </ul>
+    <p>Depending on a feature, a provider request can include product/package names, ecosystem names, versions, CVE IDs, or a configured country/year. The app does not intentionally send Jira issue descriptions, project names, account IDs, or email addresses to these public feed providers.</p>
+    <p>Rovo prompts and action results are processed by Atlassian Rovo according to Atlassian terms and the Jira site's Rovo/AI settings. WORLDGUARD code does not call a separate third-party model API.</p>
+    <h2 id="storage">Storage and retention</h2>
+    <p>WORLDGUARD uses Forge Key-Value Store. The implementation defines current TTL behavior:</p>
+    <div class="table-wrap"><table><thead><tr><th>Data</th><th>Current implementation</th></tr></thead><tbody>
+      <tr><td>Collected feed events</td><td>Normally 60 days; configurable by server settings. The effective Forge TTL is capped at 365 days.</td></tr>
+      <tr><td>Manual analyst signals</td><td>180 days.</td></tr>
+      <tr><td>Resolved service records</td><td>2 days.</td></tr>
+      <tr><td>Analysis snapshots</td><td>7 days.</td></tr>
+      <tr><td>Approval proposals</td><td>30 days.</td></tr>
+      <tr><td>Audit entries</td><td>365 days.</td></tr>
+      <tr><td>Trend points</td><td>120 days.</td></tr>
+      <tr><td>OSV cache</td><td>21 days.</td></tr>
+      <tr><td>Security Memory</td><td>365-day Forge maximum; default 365 days; UI may configure 30–365 days.</td></tr>
+      <tr><td>Profiles, mitigations, metadata</td><td>No app-defined TTL; remain until an implemented deletion action or platform-level removal applies.</td></tr>
+      <tr><td>Browser display preferences</td><td>Local browser storage; remain until browser/site data is cleared or preferences are replaced.</td></tr>
+    </tbody></table></div>
+    <p><b>Logical retention and physical deletion are separate.</b> A configured period controls whether Security Memory records are shown in history; Forge storage TTL governs physical expiration for records with an assigned TTL. Records older than a selected period are excluded from displayed history. Records without a configured TTL are not automatically deleted by a retention timer.</p>
+    <h2 id="deletion">Deletion and privacy requests</h2>
+    <p>Authorized users can delete manually created analyst signals. The app also contains a one-time cleanup for legacy demo data. It does not currently provide a general user-facing export or delete-all control.</p>
+    <p>For privacy questions or access/correction/deletion requests, contact <a href="mailto:saidbennaceur05@gmail.com">saidbennaceur05@gmail.com</a>. Include the Jira site URL and relevant project or record type. Do not send credentials or unnecessary issue content.</p>
+    <h2 id="uninstall">Uninstall behavior</h2>
+    <p>The app manifest has no app-specific uninstall handler that purges every stored record. Uninstalling should not be considered proof that all Forge KVS data, Jira-created issues, or Teamwork Graph documents are immediately deleted.</p>
+    <p>Removal of data written into Jira is a Jira site-administration matter. For Teamwork Graph documents, organization administrators should review the connector and Atlassian controls. WORLDGUARD's connection-deletion code removes connection metadata and sent state but does not call a separate graph-object deletion API.</p>
+  </main>
+  <footer class="site-footer"><div class="footer-wrap"><span>© WORLDGUARD AI</span><div class="footer-links"><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/privacy/">Privacy</a><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/terms/">Terms</a><a href="mailto:saidbennaceur05@gmail.com">Support</a></div></div></footer>
+  <script src="site.js"></script>
+</body>
+</html>

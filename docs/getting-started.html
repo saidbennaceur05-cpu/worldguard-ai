@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started — WORLDGUARD AI</title>
+  <meta name="description" content="Install and set up WORLDGUARD AI in Jira Cloud, then access the app and collect threat information.">
+  <link rel="icon" href="assets/worldguard-thumbnail.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="./"><img class="brand-mark" src="assets/worldguard-thumbnail.png" alt=""><span>WORLDGUARD <span style="color:#59a7ff">AI</span></span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" aria-label="Documentation navigation"><ul class="nav-list">
+      <li><a aria-current="page" href="getting-started.html">Getting started</a></li><li><a href="features.html">Features</a></li><li><a href="user-guide.html">User guide</a></li><li><a href="rovo.html">Rovo</a></li><li><a href="security.html">Security &amp; privacy</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="support.html">Support</a></li>
+    </ul></nav>
+  </div></header>
+  <main id="main" class="content">
+    <p class="breadcrumbs"><a href="./">Documentation</a> / Getting Started</p>
+    <header class="page-header"><div class="eyebrow">Getting Started</div><h1>Set up WORLDGUARD AI</h1><p>WORLDGUARD AI is a Jira Cloud Forge app that links public threat, lifecycle, and operational information to the projects and work that users can access.</p></header>
+    <aside class="toc"><b>On this page</b><ul><li><a href="#what-it-does">What it does</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#installation">Installation</a></li><li><a href="#initial-setup">Initial setup</a></li><li><a href="#access">Accessing the app</a></li></aside>
+    <h2 id="what-it-does">What WORLDGUARD AI does</h2>
+    <p>It collects public intelligence on a scheduled hourly trigger, compares events with technology profiles and Jira context, and presents explainable exposure views. It can also analyze delivery risk, show dated upcoming risks, prepare Jira proposals, and provide Rovo actions.</p>
+    <div class="grid">
+      <div class="card"><h3>Security teams</h3><p>Investigate vulnerabilities, exploitation status, affected components, and response deadlines.</p></div>
+      <div class="card"><h3>Project teams</h3><p>Identify relevant issues, releases, stalled work, and whether a fix is already being tracked.</p></div>
+      <div class="card"><h3>Leaders</h3><p>Review an organizational exposure index and executive summaries limited to projects a user can browse.</p></div>
+    </div>
+    <h2 id="requirements">Requirements</h2>
+    <ul>
+      <li>A Jira Cloud site where you are authorized to install or use a Forge app.</li>
+      <li>An Atlassian account with Browse Projects access to the projects you want to analyze.</li>
+      <li>Atlassian Rovo enabled on the site for Rovo agent and Rovo Chat use.</li>
+      <li>Jira administrator access for audit-log review, Teamwork Graph connection setup, and organization-wide settings.</li>
+      <li>Project administrator access for project-profile and technology-import changes.</li>
+    </ul>
+    <div class="notice"><b>External availability:</b> Features depend on public feed availability and Jira permissions. Diagnostics reports partial failures and source status rather than presenting an unavailable source as empty.</div>
+    <h2 id="installation">Installation</h2>
+    <ol class="steps">
+      <li><b>Open the Marketplace listing.</b> Accept the requested Jira, storage, and Teamwork Graph scopes.</li>
+      <li><b>Choose a Jira Cloud site.</b> Use the existing app installation and follow Atlassian's installation prompts.</li>
+      <li><b>Approve permission changes.</b> If a new app version adds scopes or egress destinations, Atlassian may require an installation upgrade.</li>
+      <li><b>Open the app.</b> From Jira, use <b>Apps → WORLDGUARD AI</b>.</li>
+    </ol>
+    <p>During installation, review the scopes listed in the app listing and Atlassian's permission prompt. Do not run additional installation commands unless you are the app operator.</p>
+    <h2 id="initial-setup">Initial setup</h2>
+    <ol class="steps">
+      <li><b>Wait for collection.</b> The app schedules collection hourly. A first UI overview may also start a time-limited collection.</li>
+      <li><b>Open Diagnostics.</b> Review source counts and failures. A source marked unavailable or skipped is not evidence that no threat exists.</li>
+      <li><b>Open Projects.</b> Select a project you can browse.</li>
+      <li><b>Set the project profile.</b> Project administrators can mark the project internet-facing and declare components, one package or product per line.</li>
+      <li><b>Import a stack optionally.</b> A project administrator can preview CycloneDX or SPDX JSON, package-lock data, package.json, or requirements.txt (up to 2 MB and 500 components).</li>
+      <li><b>Review results.</b> Confirm the matching component, version state, source, and ticket context before action.</li>
+    </ol>
+    <h2 id="access">How to access the app</h2>
+    <div class="table-wrap"><table><thead><tr><th>Entry point</th><th>Available behavior</th></tr></thead><tbody>
+      <tr><td>Jira Apps menu</td><td>Opens the full WORLDGUARD AI page.</td></tr>
+      <tr><td>Issue panel</td><td>Shows read-only risk context for the issue currently open to the signed-in user.</td></tr>
+      <tr><td>Jira dashboard</td><td>Add the WORLDGUARD risk gadget to view exposure, deadlines, and top risks from stored data.</td></tr>
+      <tr><td>Rovo</td><td>Ask the WORLDGUARD Intelligence agent or invoke its named actions.</td></tr>
+    </tbody></table></div>
+  </main>
+  <footer class="site-footer"><div class="footer-wrap"><span>© WORLDGUARD AI</span><div class="footer-links"><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/privacy/">Privacy</a><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/terms/">Terms</a><a href="mailto:saidbennaceur05@gmail.com">Support</a></div></div></footer>
+  <script src="site.js"></script>
+</body>
+</html>

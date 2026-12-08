@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features — WORLDGUARD AI</title>
+  <meta name="description" content="Threat intelligence, Jira exposure, risk tools, Rovo, and Teamwork Graph features implemented in WORLDGUARD AI.">
+  <link rel="icon" href="assets/worldguard-thumbnail.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap"><a class="brand" href="./"><img class="brand-mark" src="assets/worldguard-thumbnail.png" alt=""><span>WORLDGUARD <span style="color:#59a7ff">AI</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" aria-label="Documentation navigation"><ul class="nav-list"><li><a href="getting-started.html">Getting started</a></li><li><a aria-current="page" href="features.html">Features</a></li><li><a href="user-guide.html">User guide</a></li><li><a href="rovo.html">Rovo</a></li><li><a href="security.html">Security &amp; privacy</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="support.html">Support</a></li></ul></nav></div></header>
+  <main id="main" class="content">
+    <p class="breadcrumbs"><a href="./">Documentation</a> / Features</p>
+    <header class="page-header"><div class="eyebrow">Capabilities</div><h1>Features</h1><p>The app connects outside events to accessible Jira context and provides explainable analysis. Matching and forecasting are heuristic, not guarantees.</p></header>
+    <aside class="toc"><b>Feature index</b><ul><li><a href="#threat-feed">Threat feed</a></li><li><a href="#exposure">Jira exposure</a></li><li><a href="#paths">Attack paths</a></li><li><a href="#predictions">Predictions</a></li><li><a href="#tools">Additional tools</a></li><li><a href="#graph">Teamwork Graph</a></li></aside>
+    <h2 id="threat-feed">Threat and operational intelligence feed</h2>
+    <div class="grid two">
+      <div class="card"><h3>Vulnerability monitoring</h3><p>CISA Known Exploited Vulnerabilities, GitHub Security Advisories, FIRST EPSS, NVD, Microsoft MSRC, and OSV.dev technology checks can contribute event or exact-version information. Withdrawn advisories and stale vulnerability noise are handled according to source and age rules.</p></div>
+      <div class="card"><h3>Vendor and service incidents</h3><p>The collector reads Statuspage-compatible unresolved incidents for GitHub, Cloudflare, Atlassian, Zoom, npm, Twilio, and DigitalOcean. Incident status and resolution updates are collected and reported by source.</p></div>
+      <div class="card"><h3>Lifecycle and dependency signals</h3><p>For declared components, the app asks endoflife.date for support status and the npm registry for package deprecations. Public holiday data can be used for country-specific due-date risks.</p></div>
+      <div class="card"><h3>Manual or market signals</h3><p>Authorized users can add analyst signals for categories including competitor, market, regulatory, geopolitical, and organisation-level exposure. These are analyst-entered estimates, graded lower reliability, and may be deleted.</p></div>
+    </div>
+    <div class="notice warning"><b>Geopolitical events:</b> the app supports a <code>geo</code> category for manually entered signals, but it does not claim an automatic geopolitical-news feed.</div>
+    <h2 id="exposure">Jira project and issue exposure</h2>
+    <div class="grid">
+      <div class="card"><h3>Project profiles</h3><p>Project administrators can declare components, versions, ecosystems, and internet-facing status. Technology can also be inferred from issue text, labels, components, and project information.</p></div>
+      <div class="card"><h3>Issue context</h3><p>The issue panel is read-only and shows matching risk context for issues the signed-in Jira user can open.</p></div>
+      <div class="card"><h3>Ticket context</h3><p>Results can include a likely fix release, an existing tracking ticket heuristic, blocked work, ageing, due dates, and owner or unassigned counts. These explain context and do not change the score.</p></div>
+    </div>
+    <h3>Confirmed versus inferred relationships</h3>
+    <p>Project evidence distinguishes:</p>
+    <ul>
+      <li><b>Declared components:</b> entered in the project profile or imported from a supported dependency file.</li>
+      <li><b>Inferred components:</b> identified from Jira issue text or other project context, with lower or heuristic confidence.</li>
+      <li><b>Confirmed by OSV.dev:</b> the exact package and version was listed as vulnerable by OSV.dev.</li>
+      <li><b>Attack-path links:</b> every relationship is labelled <b>confirmed</b>, <b>inferred</b>, or <b>unknown</b>; a path is not a verified infrastructure topology.</li>
+    </ul>
+    <h2 id="paths">Risk assessment and attack paths</h2>
+    <div class="grid two">
+      <div class="card"><h3>Transparent risk score</h3><p>Scores combine severity, likelihood, technology match, project exposure, urgency, source reliability, and recorded mitigation. Views show factors and evidence instead of a black-box result.</p></div>
+      <div class="card"><h3>Attack Paths</h3><p>Builds an evidence-based dependency and impact graph across event, component, Jira issue, release, project, and assessed impact. Business impact remains unknown or not assessed. It does not scan infrastructure.</p></div>
+      <div class="card"><h3>Decision Simulator</h3><p>Compares upgrade, delay, accept, isolate, or compare scenarios using the existing risk engine. It calculates and can queue a proposal; it does not save or apply the scenario itself.</p></div>
+      <div class="card"><h3>What-if upgrade</h3><p>Recalculates a project as if a named component moved to another version and reports the before-and-after score and events that stop applying.</p></div>
+    </div>
+    <h2 id="predictions">Predictions and risk trends</h2>
+    <p>Predictions use stored daily project or organization risk points. A short heuristic projection is shown only when enough real points exist (at least four points spanning at least three days). Otherwise the app says historical data is insufficient and does not invent a forecast. Trend and forecast output is informational, not a probability.</p>
+    <h2 id="tools">Additional implemented tools</h2>
+    <div class="table-wrap"><table><thead><tr><th>Feature</th><th>What it provides</th><th>Boundary</th></tr></thead><tbody>
+      <tr><td>Horizon</td><td>Dated support, CISA deadline, release, stalled security work, deprecation, platform, and holiday risks.</td><td>Items require project, issue, release, or organisation-wide context.</td></tr>
+      <tr><td>Delivery risk</td><td>Overdue, stalled, blocked, carried-over, rescheduled, reopened, reassigned, unowned, or overloaded work signals.</td><td>Delivery score is separate from security score.</td></tr>
+      <tr><td>Jira activity</td><td>Selected issue-history findings such as priority reductions, due-date movements, reopenings, closures, and assignee changes.</td><td>Every plan where issue history is accessible; findings need confirmation.</td></tr>
+      <tr><td>Jira audit log</td><td>Live administrator review of risky configuration and access changes.</td><td>Jira administrator permission and applicable Jira access are required.</td></tr>
+      <tr><td>Executive Intelligence</td><td>Business Exposure Index, critical and high projects, trends, deadlines, and evidence-linked summaries.</td><td>Only projects the viewer can browse; no monetary estimates.</td></tr>
+      <tr><td>Security Memory</td><td>Stored decisions, approvals, rejections, patches, closed work, lessons, and outcomes.</td><td>Default 365-day implementation limit; 30–365 days can be configured in the current UI.</td></tr>
+      <tr><td>Check a technology</td><td>Exact-version OSV findings, end-of-support status, and already collected notices without a Jira project.</td><td>An exact version is needed for reliable known-vulnerability matching.</td></tr>
+      <tr><td>Reports</td><td>Project Markdown reports and copyable weekly digest HTML.</td><td>The app does not publish directly to Confluence.</td></tr>
+    </tbody></table></div>
+    <h2 id="graph">Atlassian Teamwork Graph</h2>
+    <p>The app can publish public threat-event documents to Rovo Search and Rovo Chat. A Jira administrator can optionally associate matching Jira issue keys. The connector does not publish project names, project scores, declared stacks, or project exposure results.</p>
+    <p>Setup requires an organization administrator to create or review the connection in Atlassian Administration. When the connection is deleted, the app removes its own connection metadata and sent-state record; removal of previously ingested graph objects depends on Atlassian's connector lifecycle behavior.</p>
+  </main>
+  <footer class="site-footer"><div class="footer-wrap"><span>© WORLDGUARD AI</span><div class="footer-links"><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/privacy/">Privacy</a><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/terms/">Terms</a><a href="mailto:saidbennaceur05@gmail.com">Support</a></div></div></footer>
+  <script src="site.js"></script>
+</body>
+</html>

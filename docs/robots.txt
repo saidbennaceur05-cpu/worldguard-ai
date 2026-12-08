@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saidbennaceur05-cpu.github.io/worldguard-ai/sitemap.xml

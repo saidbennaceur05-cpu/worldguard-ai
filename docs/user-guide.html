@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide — WORLDGUARD AI</title>
+  <meta name="description" content="Step-by-step instructions for investigating threats, project exposure, approvals, and WORLDGUARD AI tools.">
+  <link rel="icon" href="assets/worldguard-thumbnail.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap"><a class="brand" href="./"><img class="brand-mark" src="assets/worldguard-thumbnail.png" alt=""><span>WORLDGUARD <span style="color:#59a7ff">AI</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" aria-label="Documentation navigation"><ul class="nav-list"><li><a href="getting-started.html">Getting started</a></li><li><a href="features.html">Features</a></li><li><a aria-current="page" href="user-guide.html">User guide</a></li><li><a href="rovo.html">Rovo</a></li><li><a href="security.html">Security &amp; privacy</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="support.html">Support</a></li></ul></nav></div></header>
+  <main id="main" class="content">
+    <p class="breadcrumbs"><a href="./">Documentation</a> / User Guide</p>
+    <header class="page-header"><div class="eyebrow">Using the app</div><h1>User Guide</h1><p>Use the left navigation or press <kbd>Ctrl K</kbd> / <kbd>/</kbd> to open the command palette and move to a section or project.</p></header>
+    <aside class="toc"><b>Tasks</b><ul><li><a href="#navigate">Navigate</a></li><li><a href="#investigate">Investigate threats</a></li><li><a href="#projects">Identify affected projects</a></li><li><a href="#evidence">Read evidence</a></li><li><a href="#approve">Approve Jira changes</a></li><li><a href="#tools">Use risk tools</a></li></aside>
+    <h2 id="navigate">Navigate WORLDGUARD AI</h2>
+    <ol class="steps">
+      <li><b>Open Command center.</b> Review the exposure index, what matters now, deadlines, and project ranking.</li>
+      <li><b>Open Projects.</b> Choose a project that the signed-in account can browse.</li>
+      <li><b>Open Threat feed.</b> Filter by category or severity, search a product/CVE/vendor, and switch between relevant and all events.</li>
+      <li><b>Open other sections.</b> Use Horizon, Attack Paths, Predictions, Decision Simulator, Security Memory, Executive Intelligence, Delivery risk, Reports, or Diagnostics as needed.</li>
+    </ol>
+    <p>The appearance menu can choose light, dark, or Jira-following theme, Modern or Jira classic design, and comfortable or compact density. Appearance preferences are stored in the current browser.</p>
+    <h2 id="investigate">Investigate threats</h2>
+    <ol class="steps">
+      <li><b>Choose a threat.</b> In Threat feed, open a vulnerability, incident, lifecycle, dependency, or analyst signal.</li>
+      <li><b>Confirm the source.</b> Open the source link and review the source reliability grade and publication or update date.</li>
+      <li><b>Review severity and scope.</b> Compare CVSS, EPSS, CISA exploitation status, affected package/product, and response deadline where present.</li>
+      <li><b>Find relevant projects.</b> Open Projects or the project list associated with the event. Declared components have higher explicit confidence; inferred matches must be verified.</li>
+      <li><b>Check ticket context.</b> Look for a fix release, an existing tracking issue, blocked work, ageing, due dates, and ownership. Treat ticket heuristics as leads, not proof.</li>
+    </ol>
+    <h2 id="projects">Identify affected projects</h2>
+    <ol class="steps">
+      <li><b>Open a project.</b> Set the project profile only if you have project administrator rights.</li>
+      <li><b>Declare technology.</b> Enter one component per line, including a version where known. Ecosystem prefixes can help with ambiguous packages.</li>
+      <li><b>Set internet-facing status optionally.</b> The profile includes an internet-facing flag used by project exposure and isolate scenarios.</li>
+      <li><b>Import a stack optionally.</b> Preview supported SBOM or dependency data, then choose to add or replace the existing declared stack.</li>
+      <li><b>Review the result.</b> The app separates components found in settings from components inferred from Jira issues and reports which open issues mention them.</li>
+    </ol>
+    <div class="notice warning"><b>Not a scanner:</b> A missing match or a lack of findings does not prove that software or infrastructure is safe. Verify the exact installed version and environment.</div>
+    <h2 id="evidence">Understand confirmed and inferred relationships</h2>
+    <div class="table-wrap"><table><thead><tr><th>Label</th><th>Meaning</th><th>User action</th></tr></thead><tbody>
+      <tr><td>Declared in settings</td><td>The user or project administrator entered/imported the component.</td><td>Verify the installed version and coverage.</td></tr>
+      <tr><td>Inferred</td><td>The app found the component from issue text or Jira context.</td><td>Confirm the evidence in the issue and remove false matches.</td></tr>
+      <tr><td>Confirmed by OSV.dev</td><td>The exact package/version was returned as vulnerable by OSV.dev.</td><td>Still verify installed environment and remediation status.</td></tr>
+      <tr><td>Confirmed attack-path link</td><td>The relationship is supported by returned Jira or declared-component evidence.</td><td>Review the evidence panel.</td></tr>
+      <tr><td>Inferred attack-path link</td><td>The relationship is a heuristic connection.</td><td>Do not treat it as verified infrastructure topology.</td></tr>
+      <tr><td>Unknown</td><td>The data needed to establish the link is missing.</td><td>Identify the missing relationship before relying on it.</td></tr>
+    </tbody></table></div>
+    <h2 id="approve">Queue and approve Jira changes</h2>
+    <ol class="steps">
+      <li><b>Open a project risk.</b> Review the score, factors, source, matches, and recommendations.</li>
+      <li><b>Choose Queue Jira changes for approval.</b> This creates a proposal in app storage; it does not edit Jira immediately.</li>
+      <li><b>Open Approvals.</b> Review the issue summary, labels, comments, and links that the proposal contains.</li>
+      <li><b>Approve or reject.</b> Approval applies supported changes as the approving Jira user. Rejection leaves Jira unchanged.</li>
+      <li><b>Review partial results.</b> If Jira rejects a field or link, the approval history reports each result and warning.</li>
+    </ol>
+    <p>If Jira requires fields that the app cannot populate, the app stops or reports the fields rather than guessing values.</p>
+    <h2 id="tools">Use available risk assessment tools</h2>
+    <div class="grid two">
+      <div class="card"><h3>What-if upgrade</h3><p>Choose a component and target version, then review before/after score and affected events. No value is saved and Jira is not changed.</p></div>
+      <div class="card"><h3>Decision Simulator</h3><p>Compare upgrade, delay, acceptance, isolate, or side-by-side scenarios. A scenario can queue a proposal but cannot apply it.</p></div>
+      <div class="card"><h3>Predictions</h3><p>Review real stored trends. Do not rely on a forecast when the app reports insufficient historical data.</p></div>
+      <div class="card"><h3>Horizon</h3><p>Filter dated risks ahead from 14 to 180 days and review the project or issue connected to each date.</p></div>
+      <div class="card"><h3>Check a technology</h3><p>Enter an exact version, add an ecosystem prefix for ambiguity, and distinguish “nothing found” from “safe.”</p></div>
+      <div class="card"><h3>Reports</h3><p>Generate a Markdown project report or copy the weekly digest for pasting into your own Confluence page.</p></div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-wrap"><span>© WORLDGUARD AI</span><div class="footer-links"><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/privacy/">Privacy</a><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/terms/">Terms</a><a href="mailto:saidbennaceur05@gmail.com">Support</a></div></div></footer>
+  <script src="site.js"></script>
+</body>
+</html>

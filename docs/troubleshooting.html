@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting and FAQ — WORLDGUARD AI</title>
+  <meta name="description" content="Solutions for authentication, Jira permissions, Rovo access, missing data, upgrades, and integration failures.">
+  <link rel="icon" href="assets/worldguard-thumbnail.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap"><a class="brand" href="./"><img class="brand-mark" src="assets/worldguard-thumbnail.png" alt=""><span>WORLDGUARD <span style="color:#59a7ff">AI</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" aria-label="Documentation navigation"><ul class="nav-list"><li><a href="getting-started.html">Getting started</a></li><li><a href="features.html">Features</a></li><li><a href="user-guide.html">User guide</a></li><li><a href="rovo.html">Rovo</a></li><li><a href="security.html">Security &amp; privacy</a></li><li><a aria-current="page" href="troubleshooting.html">Troubleshooting</a></li><li><a href="support.html">Support</a></li></ul></nav></div></header>
+  <main id="main" class="content">
+    <p class="breadcrumbs"><a href="./">Documentation</a> / Troubleshooting</p>
+    <header class="page-header"><div class="eyebrow">Support guide</div><h1>Troubleshooting and FAQ</h1><p>Start with Diagnostics in the app. It reports Jira checks and collection status for every source.</p></header>
+    <h2 id="auth">Authentication and permission errors</h2>
+    <div class="card"><h3>“You do not have access to this project”</h3><p>You need Browse Projects access or the project key must exist and be visible to the signed-in account. Ask a Jira administrator to grant project access.</p></div>
+    <div class="card"><h3>A project profile cannot be edited</h3><p>Saving profiles and imported stacks requires project administrator rights. Confirm the permission in Jira, then reload the app.</p></div>
+    <div class="card"><h3>Jira audit log is unavailable</h3><p>The live audit feature requires Jira administrator access and an available audit-log permission/API. A 403 or missing permission is reported as unavailable rather than as a finding.</p></div>
+    <h2 id="rovo">Rovo access problems</h2>
+    <ul>
+      <li>Confirm Rovo is enabled for the Jira site and that the account can use Rovo.</li>
+      <li>Open <b>Rovo → Agents</b> and locate <b>WorldGuard Intelligence</b>.</li>
+      <li>Ask the agent for a project key when it is not in a project conversation.</li>
+      <li>If an action says access is unavailable, stop and correct Jira access; do not try alternate project access methods.</li>
+      <li>When the agent offers to track work, open <b>Approvals</b> and review or approve the proposal. Rovo cannot perform approval itself.</li>
+    </ul>
+    <h2 id="data">Missing or incomplete threat data</h2>
+    <div class="card"><h3>Threat feed is empty or partial</h3><ol class="steps"><li>Open Diagnostics.</li><li>Review each source and the HTTP/error detail.</li><li>Check whether collection was skipped by the resolver time budget or source settings.</li><li>Wait for the next scheduled hourly collection and refresh.</li></ol></div>
+    <ul>
+      <li>Old, not-known-exploited vulnerabilities may be filtered to reduce noise.</li>
+      <li>End-of-life checks only run for components declared or inferred into the app's project stack.</li>
+      <li>OSV exact-version checks need an exact version and supported ecosystem.</li>
+      <li>A source can fail independently without blocking the remaining sources.</li>
+      <li>“Nothing found” is a source result, not a statement that a component is safe.</li>
+    </ul>
+    <h2 id="install">Installation and upgrade issues</h2>
+    <ul>
+      <li>If Jira reports missing or changed permissions, a site or organization administrator must complete the Atlassian installation upgrade.</li>
+      <li>Do not assume that uninstalling and reinstalling will repair missing graph data or Forge storage.</li>
+      <li>Teamwork Graph connection setup requires a separate organization-administrator step in Atlassian Administration.</li>
+      <li>A warning about a deprecated egress format or major-version rule is a deployment-time issue for the app publisher, not a normal user troubleshooting step.</li>
+    </ul>
+    <h2 id="graph">Teamwork Graph integration failures</h2>
+    <ul>
+      <li>Confirm the organization administrator has created or updated the WORLDGUARD AI threat intelligence connection.</li>
+      <li>Open the Teamwork Graph status card and run Publish now only when the connection is available.</li>
+      <li>Review the rejection detail or source in Diagnostics/Forge logs if publication is unavailable.</li>
+      <li>Linking issues is optional and off by default. Public threat documents are searchable even if issue-link associations are disabled.</li>
+    </ul>
+    <h2 id="faq">FAQ</h2>
+    <h3>Does the app change Jira automatically?</h3>
+    <p>No. Scheduled collection stores proposals; a person must review and approve them. Approval is executed as the approving Jira user.</p>
+    <h3>Does a project score mean exploitation is confirmed?</h3>
+    <p>No. Scores are explainable heuristics. Inferred and confirmed relationships are labelled separately, and findings need independent verification.</p>
+    <h3>Can the app publish Jira project names or scores?</h3>
+    <p>The Teamwork Graph public document mapper does not include project names, project scores, declared stacks, or project exposure results. Optional issue-key associations can expose matching issue keys to users who can access graph documents.</p>
+    <h3>Can I export or delete all app data?</h3>
+    <p>There is no general app-wide export or delete-all control. Request-specific access, correction, or deletion support via <a href="mailto:saidbennaceur05@gmail.com">saidbennaceur05@gmail.com</a>.</p>
+  </main>
+  <footer class="site-footer"><div class="footer-wrap"><span>© WORLDGUARD AI</span><div class="footer-links"><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/privacy/">Privacy</a><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/terms/">Terms</a><a href="mailto:saidbennaceur05@gmail.com">Support</a></div></div></footer>
+  <script src="site.js"></script>
+</body>
+</html>

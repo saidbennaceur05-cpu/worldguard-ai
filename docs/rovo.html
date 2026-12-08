@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rovo Integration — WORLDGUARD AI</title>
+  <meta name="description" content="WORLDGUARD Intelligence Rovo agent, available actions, permissions, examples, and limitations.">
+  <link rel="icon" href="assets/worldguard-thumbnail.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap"><a class="brand" href="./"><img class="brand-mark" src="assets/worldguard-thumbnail.png" alt=""><span>WORLDGUARD <span style="color:#59a7ff">AI</span></span></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button><nav id="main-nav" aria-label="Documentation navigation"><ul class="nav-list"><li><a href="getting-started.html">Getting started</a></li><li><a href="features.html">Features</a></li><li><a href="user-guide.html">User guide</a></li><li><a aria-current="page" href="rovo.html">Rovo</a></li><li><a href="security.html">Security &amp; privacy</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="support.html">Support</a></li></ul></nav></div></header>
+  <main id="main" class="content">
+    <p class="breadcrumbs"><a href="./">Documentation</a> / Rovo Integration</p>
+    <header class="page-header"><div class="eyebrow">Rovo agent</div><h1>WorldGuard Intelligence</h1><p>The app includes an Atlassian Rovo agent with read analysis and a proposal action for Jira changes. Rovo can explain but cannot approve a proposal.</p></header>
+    <aside class="toc"><b>On this page</b><ul><li><a href="#actions">Available actions</a></li><li><a href="#questions">Example questions</a></li><li><a href="#data">Jira data used</a></li><li><a href="#access">Permissions</a></li><li><a href="#limits">Limitations</a></li></aside>
+    <h2 id="actions">Available actions</h2>
+    <div class="table-wrap"><table><thead><tr><th>Action</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td>Analyze project risk</td><td>Score project exposure and show top risks and evidence.</td></tr><tr><td>Get project exposure</td><td>List declared or inferred technologies and matching context.</td></tr><tr><td>Search threat intelligence</td><td>Search collected events by product, CVE, vendor, keyword, category, or severity.</td></tr><tr><td>Get related events</td><td>List events matching a project in score order.</td></tr><tr><td>Generate risk report</td><td>Build a Markdown project report.</td></tr><tr><td>Recommend risk mitigation</td><td>Explain response actions and reasons for an event.</td></tr><tr><td>Create risk issue</td><td>Queue a Jira proposal only after the user explicitly requests tracking or creation.</td></tr><tr><td>What-if upgrade</td><td>Calculate a component upgrade scenario without saving or changing Jira.</td></tr><tr><td>Analyze attack paths</td><td>Rank evidence-based dependency and impact relationships.</td></tr><tr><td>Get predictive risk insights</td><td>Report stored trends and a limited heuristic projection when enough history exists.</td></tr><tr><td>Simulate security decision</td><td>Compare upgrade, delay, accept, isolate, or other scenarios.</td></tr><tr><td>Retrieve security memory</td><td>Read stored decisions and outcomes visible to the user.</td></tr><tr><td>Generate executive risk summary</td><td>Summarize accessible projects, deadlines, and evidence.</td></tr><tr><td>Analyze delivery risk</td><td>Report overdue, stalled, blocked, carried-over, and related Jira work.</td></tr><tr><td>Review Jira audit log</td><td>Summarize live Jira configuration and access changes for administrators.</td></tr><tr><td>Analyze upcoming risks</td><td>List dated Horizon risks over the requested period.</td></tr><tr><td>Check a technology</td><td>Check exact-version OSV findings and support status without a project.</td></tr>
+    </tbody></table></div>
+    <h2 id="questions">Example questions</h2>
+    <div class="grid two">
+      <div class="card"><h3>Exposure</h3><ul><li>What is the risk for project AUR?</li><li>Are we exposed to any actively exploited vulnerability?</li><li>What technologies does project AUR use?</li></ul></div>
+      <div class="card"><h3>Action planning</h3><ul><li>Why does the top event matter and what should we do first?</li><li>What if we upgrade log4j-core to 2.17.1?</li><li>Track the top risk in Jira.</li></ul></div>
+      <div class="card"><h3>Work and dates</h3><ul><li>What work is blocked or overdue in this project?</li><li>What should we watch before next month's release?</li><li>Did anything risky change in Jira recently?</li></ul></div>
+      <div class="card"><h3>Technology check</h3><ul><li>Is lodash 4.17.15 known vulnerable?</li><li>Is Node.js 16 still supported?</li><li>What notices are known for log4j-core 2.14.1?</li></ul></div>
+    </div>
+    <h2 id="data">What Jira information the agent uses</h2>
+    <p>Actions can use project names and keys, issue summaries and descriptions, labels, components, status, due and update dates, fix versions, issue links, ownership, project versions, and accessible issue history. Interactive reads run as the calling user. Rovo responses should use only values returned by named actions; the agent prompt instructs it not to invent CVEs, versions, scores, or history.</p>
+    <h2 id="access">Permissions and access requirements</h2>
+    <ul>
+      <li>The user must have Rovo access on the Jira site.</li>
+      <li>Project analysis requires Browse Projects access.</li>
+      <li>Jira audit-log review requires Jira administrator access.</li>
+      <li>Teamwork Graph setup is organization-administrator work.</li>
+      <li>Creating a Jira proposal does not create an issue. The user must open <b>WORLDGUARD AI → Approvals</b> and approve it.</li>
+    </ul>
+    <h2 id="limits">Known limitations</h2>
+    <ul>
+      <li>Risk, matching, forecasts, and simulations are heuristics and can be incomplete or incorrect.</li>
+      <li>Attack paths are dependency and impact maps, not verified infrastructure attack paths.</li>
+      <li>Insufficient history produces no forecast instead of a made-up trend.</li>
+      <li>Rovo processing is governed by Atlassian Rovo and the site's AI settings.</li>
+      <li>Source outages, rate limits, and partial collection can make results incomplete.</li>
+    </ul>
+  </main>
+  <footer class="site-footer"><div class="footer-wrap"><span>© WORLDGUARD AI</span><div class="footer-links"><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/privacy/">Privacy</a><a href="https://saidbennaceur05-cpu.github.io/worldguard-legal/terms/">Terms</a><a href="mailto:saidbennaceur05@gmail.com">Support</a></div></div></footer>
+  <script src="site.js"></script>
+</body>
+</html>
